@@ -1,3 +1,5 @@
+@import './styles/tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -21,47 +23,134 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+html,
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  background-color: #F7F9FB;
-  color: #1A202C;
+  font-family: var(--bs-font-sans);
+  background-color: var(--bs-canvas);
+  color: var(--bs-ink-primary);
   -webkit-font-smoothing: antialiased;
+  transition: background-color var(--bs-dur-base) var(--bs-ease-out),
+              color var(--bs-dur-base) var(--bs-ease-out);
 }
 
-/* Crisp Enterprise Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Accessible visible keyboard focus ring */
+*:focus-visible {
+  outline: 2px solid var(--bs-focus-ring);
+  outline-offset: 2px;
 }
-::-webkit-scrollbar-track {
-  background: #E2E8F0;
+
+/* Tokenized surface & border utilities */
+.bs-surface {
+  background-color: var(--bs-surface);
+  border: 1px solid var(--bs-border-subtle);
+  box-shadow: var(--bs-shadow-sm);
 }
-::-webkit-scrollbar-thumb {
-  background: #94A3B8;
-  border-radius: 4px;
+
+.bs-surface-subtle {
+  background-color: var(--bs-surface-subtle);
+  border: 1px solid var(--bs-border-subtle);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #64748B;
+
+.bs-text-primary { color: var(--bs-ink-primary); }
+.bs-text-secondary { color: var(--bs-ink-secondary); }
+.bs-text-muted { color: var(--bs-ink-muted); }
+
+/* Purposeful Motion Keyframes (150ms - 360ms, single easing curve) */
+@keyframes bsRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bsScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bsShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes bsSvgDraw {
+  from { stroke-dashoffset: var(--bs-dash-len, 300); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bsConflictPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
 }
 
 @keyframes corridorPulse {
-  0% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.7;
-  }
-  80% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateX(200%);
-    opacity: 0;
-  }
+  0% { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 0.65; }
+  80% { opacity: 0.65; }
+  100% { transform: translateX(220%); opacity: 0; }
+}
+
+.bs-animate-enter {
+  animation: bsRevealUp var(--bs-dur-base) var(--bs-ease-out) both;
+}
+
+.bs-animate-stagger {
+  animation: bsRevealUp var(--bs-dur-base) var(--bs-ease-out) both;
+  animation-delay: calc(var(--bs-stagger-i, 0) * 45ms);
+}
+
+.bs-animate-modal {
+  animation: bsScaleIn var(--bs-dur-fast) var(--bs-ease-out) both;
+}
+
+.bs-skeleton {
+  background: linear-gradient(90deg, var(--bs-surface-subtle) 25%, var(--bs-surface-track) 50%, var(--bs-surface-subtle) 75%);
+  background-size: 200% 100%;
+  animation: bsShimmer 1.4s ease-in-out infinite;
+}
+
+.bs-svg-draw {
+  stroke-dasharray: var(--bs-dash-len, 300);
+  animation: bsSvgDraw var(--bs-dur-slow) var(--bs-ease-out) both;
+}
+
+.bs-conflict-pulse {
+  animation: bsConflictPulse 1.8s var(--bs-ease-out) infinite;
 }
 
 .corridor-pulse-glow {
   animation: corridorPulse 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--bs-surface-subtle); }
+::-webkit-scrollbar-thumb { background: var(--bs-border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bs-ink-muted); }
+
+/* Honour prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print layout for Sanction Order */
+@media print {
+  body { background: #FFFFFF !important; color: #000000 !important; }
+  header, nav, footer, .no-print { display: none !important; }
 }

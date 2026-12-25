@@ -11,7 +11,7 @@ Constraint-optimization engine (OR-Tools CP-SAT) that jointly schedules railway 
 
 ---
 
-![BlockSync Master Timeline](screenshots/02_schedule_tab.png)
+![BlockSync 3D Corridor Time-Space Matrix](docs/screenshots/02_schedule_desktop_light.png)
 
 ---
 
@@ -22,6 +22,8 @@ Constraint-optimization engine (OR-Tools CP-SAT) that jointly schedules railway 
 - **Strict Electrical Safety**: Enforces hard non-overlapping constraints during 25kV AC traction overhead equipment (OHE) power de-energization windows.
 - **ML Urgency Scoring**: Prioritizes track maintenance backlogs based on safety criticality, overdue delays, and corridor risk factors using an interpretable Random Forest regressor.
 - **Explainable Decisions**: Translates complex solver assignments into human-readable explanations detailing why tasks were bundled or separated.
+- **3D Corridor Time-Space Matrix (with 2D Fallback)**: Lazy-loaded Three.js WebGL view mapping all three TPJ corridors against shift time, showing bundled slabs, baseline wireframe ghosts, pulsing 25kV isolation barriers, hover telemetry, click-to-focus rationale, FPS auto-scaling, and a 2D SVG fallback.
+- **Dual-Polarity Control-Room Theme**: Daylight and Night Cabin modes built with WCAG AA (>= 4.5:1) CSS custom properties, self-hosted Latin `Inter` & `JetBrains Mono` fonts, and `prefers-reduced-motion` support.
 - **Human-in-the-Loop Controller Desk**: Empowers railway traffic controllers to review, approve, modify, or reject solver proposals and issue print-ready sanction sheets.
 
 ### CP-SAT Optimization Formulation

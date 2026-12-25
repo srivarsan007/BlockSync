@@ -1,0 +1,158 @@
+/* ==========================================================================
+   BlockSync Design System Tokens (Light & Dark Polarity)
+   Metaphor: Divisional Control-Room Interlocking Board
+   Contrast floor: >= 4.5:1 text / >= 3:1 UI & focus indicators
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 5 Core Colour Roles */
+  --bs-canvas: #F3F6FA;
+  --bs-surface: #FFFFFF;
+  --bs-surface-elevated: #FFFFFF;
+  --bs-surface-subtle: #E9EEF5;
+  --bs-surface-track: #E2E9F2;
+  --bs-surface-window: #DCEBFA;
+
+  --bs-ink-primary: #0F172A;
+  --bs-ink-secondary: #334155;
+  --bs-ink-muted: #475569;
+  --bs-ink-inverse: #FFFFFF;
+
+  --bs-border-subtle: #CBD5E1;
+  --bs-border-strong: #94A3B8;
+
+  /* Control-Room Header */
+  --bs-header-bg: #14294B;
+  --bs-header-border: #005A9C;
+  --bs-header-ink: #FFFFFF;
+  --bs-header-muted: #CBD5E1;
+
+  /* Domain Accents */
+  --bs-accent-eng: #005A9C;
+  --bs-accent-eng-hover: #00467A;
+  --bs-accent-eng-soft: #E8F3FC;
+  --bs-accent-eng-ink: #004578;
+  --bs-accent-eng-border: #93C5FD;
+
+  --bs-accent-snt: #245C20;
+  --bs-accent-snt-hover: #1B4718;
+  --bs-accent-snt-soft: #EAF6EA;
+  --bs-accent-snt-ink: #1C4B19;
+  --bs-accent-snt-border: #86EFAC;
+
+  --bs-accent-trd: #B44309;
+  --bs-accent-trd-hover: #933506;
+  --bs-accent-trd-soft: #FFF3E8;
+  --bs-accent-trd-ink: #8C3105;
+  --bs-accent-trd-border: #FDBA74;
+
+  --bs-danger: #B91C1C;
+  --bs-danger-soft: #FEF2F2;
+  --bs-danger-ink: #991B1B;
+  --bs-danger-border: #FCA5A5;
+
+  --bs-info-soft: #EEF2FF;
+  --bs-info-ink: #3730A3;
+  --bs-info-border: #C7D2FE;
+
+  /* Bar Solid Fills (always paired with #FFFFFF text >= 5:1) */
+  --bs-bar-eng: #0369A1;
+  --bs-bar-snt: #1F6124;
+  --bs-bar-trd: #B8420A;
+  --bs-bar-default: #1E3A63;
+
+  /* Typography */
+  --bs-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bs-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing & Radius */
+  --bs-space-1: 0.25rem;
+  --bs-space-2: 0.5rem;
+  --bs-space-3: 0.75rem;
+  --bs-space-4: 1rem;
+  --bs-space-5: 1.25rem;
+  --bs-space-6: 1.5rem;
+  --bs-radius-sm: 0.375rem;
+  --bs-radius-md: 0.5rem;
+  --bs-radius-lg: 0.75rem;
+  --bs-radius-full: 9999px;
+
+  /* Elevation */
+  --bs-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --bs-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --bs-shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+
+  /* Motion */
+  --bs-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --bs-dur-fast: 160ms;
+  --bs-dur-base: 240ms;
+  --bs-dur-slow: 360ms;
+
+  /* Focus Ring */
+  --bs-focus-ring: #005A9C;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bs-canvas: #0B111A;
+  --bs-surface: #131D2E;
+  --bs-surface-elevated: #18253A;
+  --bs-surface-subtle: #1C2B42;
+  --bs-surface-track: #0F1826;
+  --bs-surface-window: #173152;
+
+  --bs-ink-primary: #F1F5F9;
+  --bs-ink-secondary: #CBD5E1;
+  --bs-ink-muted: #94A3B8;
+  --bs-ink-inverse: #0B111A;
+
+  --bs-border-subtle: #293A56;
+  --bs-border-strong: #475E82;
+
+  --bs-header-bg: #0D1829;
+  --bs-header-border: #38BDF8;
+  --bs-header-ink: #F8FAFC;
+  --bs-header-muted: #94A3B8;
+
+  --bs-accent-eng: #0369A1;
+  --bs-accent-eng-hover: #075985;
+  --bs-accent-eng-soft: #0E2A47;
+  --bs-accent-eng-ink: #7DD3FC;
+  --bs-accent-eng-border: #0284C7;
+
+  --bs-accent-snt: #16803C;
+  --bs-accent-snt-hover: #156A33;
+  --bs-accent-snt-soft: #0D2B1D;
+  --bs-accent-snt-ink: #86EFAC;
+  --bs-accent-snt-border: #166534;
+
+  --bs-accent-trd: #C2410C;
+  --bs-accent-trd-hover: #9A3412;
+  --bs-accent-trd-soft: #361909;
+  --bs-accent-trd-ink: #FDBA74;
+  --bs-accent-trd-border: #9A3412;
+
+  --bs-danger: #DC2626;
+  --bs-danger-soft: #381217;
+  --bs-danger-ink: #FCA5A5;
+  --bs-danger-border: #991B1B;
+
+  --bs-info-soft: #1E1F47;
+  --bs-info-ink: #C7D2FE;
+  --bs-info-border: #4338CA;
+
+  --bs-bar-eng: #0369A1;
+  --bs-bar-snt: #166534;
+  --bs-bar-trd: #C2410C;
+  --bs-bar-default: #1E3A63;
+
+  --bs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --bs-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.42);
+  --bs-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.56);
+
+  --bs-focus-ring: #38BDF8;
+}
